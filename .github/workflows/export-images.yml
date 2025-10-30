@@ -1,0 +1,17 @@
+name: Export Docker images
+on:
+  workflow_dispatch:
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - run: docker pull hgdky2/ventas-mysql
+      - run: docker pull hgdky2/ventas-app
+      - run: docker save hgdky2/ventas-mysql -o ventas-mysql.tar
+      - run: docker save hgdky2/ventas-app -o ventas-app.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ventas-images
+          path: |
+            ventas-mysql.tar
+            ventas-app.tar
